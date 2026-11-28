@@ -31,13 +31,31 @@ $env:PG_DSN = "host=127.0.0.1 port=5433 dbname=postgres user=postgres"
 $securePassword = Read-Host "Enter your PostgreSQL password" -AsSecureString
 $env:PGPASSWORD = [System.Net.NetworkCredential]::new("",$securePassword).Password
 ```
-- **Step 3**: Execute the following command to check the database connection:
+**Step 3**: Execute the following command to check the database connection:
 ```powershell
 python -c "import psycopg,os; c=psycopg.connect(os.environ['PG_DSN'],connect_timeout=5); print('PostgreSQL connection: SUCCESS'); c.close()"
 ```  
 If PostgreSQL connection: SUCCESS is returned, the database connection has been established successfully, and the experiment can proceed.
-- **Step 4**:
 
+**Step 4**: Execute the following loop to run Examples 1 and 2 with 200, 400, 600, 800, and 1000 parts, repeating each run five times:
+```powershell
+foreach ($n in 200,400,600,800,1000) {
+     python .\run_benchmark.py --example example1 --parts $n --runs 5 --export
+     python .\verify_sql.py example1 ".\Results\example1_$n.csv" --oracle-dir ".\Datasets\$n\ground_truth"
+     python .\run_benchmark.py --example example2 --parts $n --runs 5 --export
+     python .\verify_identity.py --parts $n
+     python .\verify_sql.py traceability ".\Results\traceability_$n.csv" --oracle-dir ".\Datasets\$n\ground_truth"
+     python .\verify_sql.py conformance ".\Results\conformance_$n.csv" --oracle-dir ".\Datasets\$n\ground_truth"
+}
+```
+The commands in the above loop are explained as follows:
+- The 1st command executes Example 1 five times for the current dataset scale. The benchmark script records the execution time for each run and exports the query results to a CSV file. The output file is named example1_$n.csv and stored in the Results directory.
+- The 2nd command compares the exported Example 1 query results against the corresponding ground-truth data to evaluate correctness. The script reports the expected and actual numbers of result rows, exact matches, false positives, false negatives, precision, recall, and F1-score.
+- The 3rd command executes Example 2 five times for the current dataset scale and exports the results required for subsequent verification. The benchmark covers the traceability and conformance queries.
+- The 4th command verifies the identity mappings established between corresponding entities in the design, manufacturing, and quality-related data models. The results indicate whether the identified entity correspondences agree with the predefined identity ground truth.
+- The 5th command compares the traceability query results against the corresponding ground-truth data and calculates precision, recall, and F1-score.
+- The 6th command compares the conformance query results against the corresponding ground-truth data and calculates precision, recall, and F1-score.
+Upon successful completion, the verification scripts should report PASS for all four verification tasks (Example 1, identity mapping, traceability, and conformance) at each dataset scale. For exact matches, the expected and actual row counts should be identical, with zero false-positive and false-negative rows, resulting in precision, recall, and F1-score values of 1.0. The benchmark results and exported CSV files are stored in the Results directory. The execution-time measurements from the five repetitions are used to calculate the mean execution time for each example and dataset scale. 
 
 ### Reproduction of Ontology-Based Method
 
