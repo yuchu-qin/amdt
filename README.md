@@ -59,6 +59,21 @@ The commands in the above loop are explained as follows:
 Upon successful completion, the verification scripts should report PASS for all four verification tasks (Example 1, identity mapping, traceability, and conformance) at each dataset scale. For exact matches, the expected and actual row counts should be identical, with zero false-positive and false-negative rows, resulting in precision, recall, and F1-score values of 1.0. The benchmark results and exported CSV files are stored in the Results directory. The execution-time measurements from the five repetitions are used to calculate the mean execution time for each example and dataset scale. 
 
 ### Reproduction of Ontology-Based Method
+All materials required to reproduce the ontology-based method are available in `E:\Data and scripts\Comparison\Ontology-based method`. This directory contains four folders. The `Datasets` folder contains the original synthetic source CSV files and their corresponding ground-truth data. The `ontology` folder contains the developed ontologies for Examples 1 and 2, encoded in OWL and serialized in Turtle (TTL) format. The `queries` folder contains the SPARQL query files used to execute Examples 1 and 2. The `scripts` folder contains five Python scripts that implement the experimental workflow: `run_benchmark.py` executes the benchmark experiments and records their execution times; `csv_to_rdf.py` converts the source CSV data into RDF representations; `verify_all.py` orchestrates the verification procedures; `verify_oracle.py` compares the generated query results against the corresponding ground-truth data; and `verify_identity.py` validates the entity identity mappings against the ground-truth identity pairs. Experimental results are automatically saved in a `Results` folder generated during execution. The experimental procedure consists of the following two steps:
+
+**Step 1**: Open Windows PowerShell and execute the following command:
+```powershell
+Set-Location "E:\Data and scripts\Comparison\Ontology-based method"
+```
+**Step 2**: Execute the following loop to run Examples 1 and 2 with 200, 400, 600, 800, and 1000 parts, repeating each run five times:
+```powershell
+foreach ($n in 200,400,600,800,1000) {
+     python .\scripts\run_benchmark.py --example example1 --parts $n --runs 5 --export
+     python .\scripts\run_benchmark.py --example example2 --parts $n --runs 5 --export
+     python .\scripts\verify_all.py --parts $n
+}
+```
+The commands in the above loop are explained as follows:
 
 
 
