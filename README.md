@@ -9,7 +9,7 @@
 **Notes**: Each experiment was successfully executed using the corresponding software environments listed above. Compatibility with alternative versions has not been verified. All experiments were executed on the same computer equipped with an Intel(R) Core(TM) Ultra 9 185H (2.30 GHz) processor and 64 GB of RAM, running Windows 11 Pro. The reproduction instructions provided below assume that the Data and scripts directory has been extracted to the root of the E: drive.
 
 ### Reproduction of Implementation Examples
-All materials required to reproduce the two implementation examples are available in the following directory:
+All materials required to reproduce the two implementation examples are available in the following directory: Run `julia main.jl`
 <p align="center">
   `E:\Data and scripts\Capabilities\Implementation`
 </p>
