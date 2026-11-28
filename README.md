@@ -11,11 +11,9 @@
 ### Reproduction of Implementation Examples
 All materials required to reproduce the two implementation examples are available in the following directory:
 <p align="center">
-  E:\Data and scripts\Capabilities\Implementation
+  `E:\Data and scripts\Capabilities\Implementation`
 </p>
 This folder contains two files: a CQL script for implementing Example 1 and a CQL script for implementing Example 2. The experimental procedure consists of the following two steps:
-
-
 - 09/2023 – 06/2024: **PGC** in Higher Education, [University of Huddersfield](https://www.hud.ac.uk/), UK.
 
 ### Generation of Synthetic Datasets
