@@ -55,6 +55,7 @@ The commands in the above loop are explained as follows:
 - The 4th command verifies the identity mappings established between corresponding entities in the design, manufacturing, and quality-related data models. The results indicate whether the identified entity correspondences agree with the predefined identity ground truth.
 - The 5th command compares the traceability query results against the corresponding ground-truth data and calculates precision, recall, and F1-score.
 - The 6th command compares the conformance query results against the corresponding ground-truth data and calculates precision, recall, and F1-score.
+
 Upon successful completion, the verification scripts should report PASS for all four verification tasks (Example 1, identity mapping, traceability, and conformance) at each dataset scale. For exact matches, the expected and actual row counts should be identical, with zero false-positive and false-negative rows, resulting in precision, recall, and F1-score values of 1.0. The benchmark results and exported CSV files are stored in the Results directory. The execution-time measurements from the five repetitions are used to calculate the mean execution time for each example and dataset scale. 
 
 ### Reproduction of Ontology-Based Method
