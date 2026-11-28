@@ -22,10 +22,9 @@ For `example2.cql`, the experimental procedure is the same.
 ### Reproduction of Database-Based Method
 All materials required to reproduce the database-based method are available in `E:\Data and scripts\Comparison\Database-based method`. This directory contains three SQL scripts (`schema.sql`, `example1.sql`, and `example2.sql`), three Python scripts (`run_benchmark.py`, `verify_sql.py`, and `verify_identity.py`), and a `Datasets` folder. The SQL scripts define the database schema and implement the two examples. The Python scripts are used to execute the benchmark experiments, verify the correctness of the SQL query results against the corresponding ground-truth datasets, and validate entity identity resolution, respectively. The Datasets folder contains the original synthetic source CSV files and their corresponding ground-truth data. Experimental results are automatically saved in a `Results` folder generated during execution. The experimental procedure consists of the following nine steps:
 
-- **Step 1**:
+- **Step 1**: Open Windows PowerShell and execute the following command:
 ```powershell
-cd D:\AnalogicalTransfer
-julia main.jl
+Set-Location "E:\Data and scripts\Comparison\Database-based method"
 ```
 - **Step 2**:
 - **Step 3**:
