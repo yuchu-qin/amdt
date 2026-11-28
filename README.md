@@ -10,7 +10,8 @@
 ### Reproduction of Implementation Examples
 All materials required to reproduce the two implementation examples are available in `E:\Data and scripts\Capabilities\Implementation`. This folder contains two files: a CQL script for implementing Example 1 and a CQL script for implementing Example 2. The experimental procedure consists of the following two steps:
 
-**Step 1**: Launch CQL IDE and then open `example1.cql` from `E:\Data and scripts\Capabilities\Implementation`.  
+**Step 1**: Launch CQL IDE and then open `example1.cql` from `E:\Data and scripts\Capabilities\Implementation`.
+
 **Step 2**: Execute `example1.cql` in CQL IDE. Upon successful execution, the corresponding results and available operations will be displayed in a result window. Select the relevant operations in the result window to inspect their outputs and examine the results of the implemented data integration operations.  
 For `example2.cql`, the experimental procedure is the same.
 
@@ -30,7 +31,11 @@ $env:PG_DSN = "host=127.0.0.1 port=5433 dbname=postgres user=postgres"
 $securePassword = Read-Host "Enter your PostgreSQL password" -AsSecureString
 $env:PGPASSWORD = [System.Net.NetworkCredential]::new("",$securePassword).Password
 ```
-- **Step 3**:
+- **Step 3**: Execute the following command to check the database connection:
+```powershell
+python -c "import psycopg,os; c=psycopg.connect(os.environ['PG_DSN'],connect_timeout=5); print('PostgreSQL connection: SUCCESS'); c.close()"
+```  
+If PostgreSQL connection: SUCCESS is returned, the database connection has been established successfully, and the experiment can proceed.
 - **Step 4**:
 
 
