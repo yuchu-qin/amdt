@@ -7,6 +7,48 @@
 **Demonstration experiments**: Eclipse Temurin JDK with Hotspot 25.0.2+10 (×64); CQL IDE 2026.03.31; Python 3.13.5 (64-bit).  
 **Notes**: Each experiment was successfully executed using the corresponding software environments listed above. Compatibility with alternative versions has not been verified. All experiments were executed on the same computer equipped with an Intel(R) Core(TM) Ultra 9 185H (2.30 GHz) processor and 64 GB of RAM, running Windows 11 Pro. The reproduction instructions provided below assume that the Data and scripts directory has been extracted to the root of the `E:` drive.
 
+### Generation of Synthetic Datasets
+The synthetic datasets are generated once using `generate_datasets.py` in `E:\Data and scripts`. These datasets are shared by all the methods evaluated in the comparison. The generation process consists of the following two steps:
+
+**Step 1**: Open Windows PowerShell and execute the following command:
+```powershell
+Set-Location "E:\Data and scripts"
+```
+**Step 2**: Generate datasets at five different scales by executing the following loop:
+```powershell
+foreach ($n in 200, 400, 600, 800, 1000) {
+    python .\generate_datasets.py --parts $n --seed 20261022 --out "E:\Data and scripts\Datasets\$n"
+    if ($LASTEXITCODE -ne 0) {
+        throw "Dataset generation failed for $n parts."
+    }
+}
+```
+where `--parts $n` specifies the number of parts in the dataset, `--seed 20261022` sets a fixed random seed to ensure reproducibility, and `--out` specifies the output directory for each generated dataset. The commands generate five synthetic datasets containing 200, 400, 600, 800, and 1,000 parts, respectively. After successful execution, the output directory should have the following structure:
+
+Datasets
+├── 200
+│   ├── sources
+│   ├── ground_truth
+│   └── manifest.json
+├── 400
+│   ├── sources
+│   ├── ground_truth
+│   └── manifest.json
+├── 600
+│   ├── sources
+│   ├── ground_truth
+│   └── manifest.json
+├── 800
+│   ├── sources
+│   ├── ground_truth
+│   └── manifest.json
+└── 1000
+    ├── sources
+    ├── ground_truth
+    └── manifest.json
+
+The `sources` directory contains the synthetic input CSV files. The `ground_truth` directory contains the corresponding reference results for migration, traceability, conformance, and identity-mapping verification. The `manifest.json` file records the dataset generation metadata.
+
 ### Reproduction of Implementation Examples
 All materials required to reproduce the two implementation examples are available in `E:\Data and scripts\Capabilities\Implementation`. This folder contains two files: a CQL script for implementing Example 1 and a CQL script for implementing Example 2. The experimental procedure consists of the following two steps:
 
@@ -14,9 +56,6 @@ All materials required to reproduce the two implementation examples are availabl
 
 **Step 2**: Execute `example1.cql` in CQL IDE. Upon successful execution, the corresponding results and available operations will be displayed in a result window. Select the relevant operations in the result window to inspect their outputs and examine the results of the implemented data integration operations.  
 For `example2.cql`, the experimental procedure is the same.
-
-### Generation of Synthetic Datasets
-
 
 ### Reproduction of Database-Based Method
 All materials required to reproduce the database-based method are available in `E:\Data and scripts\Comparison\Database-based method`. This directory contains three SQL scripts (`schema.sql`, `example1.sql`, and `example2.sql`), three Python scripts (`run_benchmark.py`, `verify_sql.py`, and `verify_identity.py`), and a `Datasets` folder. The SQL scripts define the database schema and implement the two examples. The Python scripts are used to execute the benchmark experiments, verify the correctness of the SQL query results against the corresponding ground-truth datasets, and validate entity identity resolution, respectively. The Datasets folder contains the original synthetic source CSV files and their corresponding ground-truth data. Experimental results are automatically saved in a `Results` folder generated during execution. The experimental procedure consists of the following four steps:
