@@ -115,11 +115,58 @@ The above six steps are repeated for the 400-, 600-, 800-, and 1,000-part datase
 **Step 8**: Execute `example1_200.cql` and `example2_200.cql` in CQL IDE. Upon successful execution, the computation wall-clock time will be displayed in the result window. Upon completion, record the computation wall-clock time displayed in the result window. The `Performance` tab provides the execution times of individual operations, allowing the performance of different stages to be examined separately. To improve the reliability of the measurements, repeat the execution of each script five times and record the wall-clock time for every run. The mean execution time is calculated as the arithmetic average of the five measurements. Repeat the same procedure for the 400-, 600-, 800-, and 1,000-part datasets, using the corresponding scripts in the `cql_time` folder.
 
 ### Reproduction of Experiment 1
+All materials required to reproduce Experiment 1 are available in `E:\Data and scripts\Capabilities\Experiment 1`. This directory contains seven files and a folder: six CQL scripts for datasets comprising 6, 200, 400, 600, 800, and 1,000 parts, respectively, a folder named `Datasets` which stores the original synthetic source CSV files, and a Python verification script (`verification.py`) for checking the equivalence of the integrated datasets generated through three different paths and their preservation of the original source data. The experimental procedure consists of the following three steps:
 
+**Step 1**: Launch CQL IDE and then open `200parts.cql` from `E:\Data and scripts\Capabilities\Experiment 1`.
+
+**Step 2**: Execute `200parts.cql` in CQL IDE. Upon successful execution, a new folder named `N200` will be generated under `E:\Data and scripts\Capabilities\Experiment 1`. This folder contains three subfolders named `Sequential`, `Composite`, and `Direct`, which store the CSV data exported from the corresponding integration approaches. Each subfolder contains five CSV files representing the integrated entities: QPart, QPlan, QExecution, QMachine, and QInspection.
+
+**Step 3**: Open Windows PowerShell and execute the following command:
+```powershell
+python "E:\Data and scripts\Capabilities\Experiment 1\verification.py" --parts 200
+```
+where `--parts` specifies the number of parts in the dataset to be verified. The Python script loads the exported CSV files from the three integration approaches, compares their business keys, attribute values, and foreign-key relationships, and checks the exported data against the corresponding original source CSV files. Upon successful execution, a PASS result will be output. This indicates that: (1) The three integration approaches produce equivalent exported datasets in terms of the business keys, attribute values, and foreign-key relationships checked by the verification script. (2) The exported data from each approach matches the corresponding original source CSV data for the checked records and attributes. (3) No discrepancies were detected by the implemented verification checks. For 400parts.cql, 600parts.cql, 800parts.cql, and 1000parts.cql, the experimental procedure is the same. The only change required in the PowerShell command is the number of parts. The four commands are as follows:
+```powershell
+python "E:\Data and scripts\Capabilities\Experiment 1\verification.py" --parts 400
+python "E:\Data and scripts\Capabilities\Experiment 1\verification.py" --parts 600
+python "E:\Data and scripts\Capabilities\Experiment 1\verification.py" --parts 800
+python "E:\Data and scripts\Capabilities\Experiment 1\verification.py" --parts 1000
+```
 
 ### Reproduction of Experiment 2
+All materials required to reproduce Experiment 2 are available in `E:\Data and scripts\Capabilities\Experiment 2`. This directory contains seven files: six CQL scripts for datasets comprising 6, 200, 400, 600, 800, and 1,000 parts, respectively, and a Python verification script (`verification.py`) for checking traceability consistency by verifying whether the direct and indirect paths from each inspection record lead to the same part. The experimental procedure consists of the following three steps:
 
+**Step 1**: Launch CQL IDE and then open 200parts.cql from `E:\Data and scripts\Capabilities\Experiment 2`.
+
+**Step 2**: Execute `200parts.cql` in CQL IDE. Upon successful execution, a new folder named `N200` will be generated under `E:\Data and scripts\Capabilities\Experiment 2`. This folder contains a subfolder named TracConsistency, which stores five CSV files containing the exported Part, Plan, Execution, Machine, and Inspection data. 
+
+**Step 3**: Open Windows PowerShell and execute the following command:
+```powershell
+python "E:\Data and scripts\Capabilities\Experiment 2\verification.py" --folder "E:\Data and scripts\Capabilities\Experiment 2\N200\TracConsistency" --report "E:\Data and scripts\Capabilities\Experiment 2\Results\N200.json"
+```
+where `--folder` specifies the directory containing the exported CSV files and `--report` specifies the path for saving the verification report. Upon successful execution, a PASS result will be output. This indicates that the direct and indirect paths from every exported Inspection record lead to the same Part, satisfying the predefined path equation. This provides programmatic evidence that the categorical mapping preserves the specified traceability relationships across the integrated data structure for the tested dataset. For `400parts.cql`, `600parts.cql`, `800parts.cql`, and `1000parts.cql`, the experimental procedure is the same. The only changes required in the PowerShell command are the output directory and report filename. The four commands are as follows:
+```powershell
+python "E:\Data and scripts\Capabilities\Experiment 2\verification.py" --folder "E:\Data and scripts\Capabilities\Experiment 2\N400\TracConsistency" --report "E:\Data and scripts\Capabilities\Experiment 2\Results\N400.json"
+python "E:\Data and scripts\Capabilities\Experiment 2\verification.py" --folder "E:\Data and scripts\Capabilities\Experiment 2\N600\TracConsistency" --report "E:\Data and scripts\Capabilities\Experiment 2\Results\N600.json"
+python "E:\Data and scripts\Capabilities\Experiment 2\verification.py" --folder "E:\Data and scripts\Capabilities\Experiment 2\N800\TracConsistency" --report "E:\Data and scripts\Capabilities\Experiment 2\Results\N800.json"
+python "E:\Data and scripts\Capabilities\Experiment 2\verification.py" --folder "E:\Data and scripts\Capabilities\Experiment 2\N1000\TracConsistency" --report "E:\Data and scripts\Capabilities\Experiment 2\Results\N1000.json"
+```
 
 ### Reproduction of Experiment 3
+All materials required to reproduce Experiment 3 are available in `E:\Data and scripts\Capabilities\Experiment 3`. This directory contains seven files: six CQL scripts for datasets comprising 6, 200, 400, 600, 800, and 1,000 parts, respectively, and a Python verification script (`verification.py`) for checking the preservation of original data, Chase enrichment, Delta round-trip results, and three-way decision query outputs. The experimental procedure consists of the following three steps:
 
+**Step 1**: Launch CQL IDE and then open `200parts.cql` from `E:\Data and scripts\Capabilities\Experiment 3`.
 
+**Step 2**: Execute `200parts.cql` in CQL IDE. Upon successful execution, a new folder named `N200` will be generated under `E:\Data and scripts\Capabilities\Experiment 3`. This folder contains original part build data, original part qualification data, enriched part build data, enriched part qualification data, and three-way decision query results, which are all stored in CSV files under their respective subfolders.
+
+**Step 3**: Open Windows PowerShell and execute the following command:
+```powershell
+python "E:\Data and scripts\Capabilities\Experiment 3\verification.py" --root "E:\Data and scripts\Capabilities\Experiment 3\N200" --expected 240 --report "E:\Data and scripts\Capabilities\Experiment 3\Results\N200.json"
+```
+where `--root` specifies the directory containing the exported CSV files, `--expected 240` specifies the expected number of inspection records, and `--report` specifies the path for saving the verification report. Upon successful execution, a PASS result will be output. This indicates that the exported data satisfy the checks implemented in the Python verification script. Specifically, it confirms that the original records are preserved during integration, the missing cross-lifecycle attributes are correctly populated through Chase, the enriched data can be mapped back to the original source categories through delta without losing the checked information, and the three-way decision query returns the expected inspection records and results. These checks provide programmatic evidence of the correctness of the implemented Chase enrichment and Delta round-trip process for the tested datasets. For `400parts.cql`, `600parts.cql`, `800parts.cql`, and `1000parts.cql`, the experimental procedure is the same. The only changes required in the PowerShell command are the output directory, expected number of inspection records, and report filename. The four commands are as follows:
+```powershell
+python "E:\Data and scripts\Capabilities\Experiment 3\verification.py" --root "E:\Data and scripts\Capabilities\Experiment 3\N400" --expected 480 --report "E:\Data and scripts\Capabilities\Experiment 3\Results\N400.json"
+python "E:\Data and scripts\Capabilities\Experiment 3\verification.py" --root "E:\Data and scripts\Capabilities\Experiment 3\N600" --expected 720 --report "E:\Data and scripts\Capabilities\Experiment 3\Results\N600.json"
+python "E:\Data and scripts\Capabilities\Experiment 3\verification.py" --root "E:\Data and scripts\Capabilities\Experiment 3\N800" --expected 960 --report "E:\Data and scripts\Capabilities\Experiment 3\Results\N800.json"
+python "E:\Data and scripts\Capabilities\Experiment 3\verification.py" --root "E:\Data and scripts\Capabilities\Experiment 3\N1000" --expected 1200 --report "E:\Data and scripts\Capabilities\Experiment 3\Results\N1000.json"
+```
