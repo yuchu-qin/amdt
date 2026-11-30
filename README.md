@@ -89,7 +89,7 @@ foreach ($n in 200,400,600,800,1000) {
 }
 ```
 The commands in the above loop are explained as follows:
-- The 1st command executes Example 1 five times for the current dataset scale. The benchmark script records the execution time for each run and exports the query results to a CSV file. The output file is named example1_$n.csv and stored in the Results directory.
+- The 1st command executes Example 1 five times for the current dataset scale. The benchmark script records the execution time for each run and exports the query results to a CSV file. The output file is named example1_$n.csv and stored in the `Results` directory.
 - The 2nd command compares the exported Example 1 query results against the corresponding ground-truth data to evaluate correctness. The script reports the expected and actual numbers of result rows, exact matches, false positives, false negatives, precision, recall, and F1-score.
 - The 3rd command executes Example 2 five times for the current dataset scale and exports the results required for subsequent verification. The benchmark covers the traceability and conformance queries.
 - The 4th command verifies the identity mappings established between corresponding entities in the design, manufacturing, and quality-related data models. The results indicate whether the identified entity correspondences agree with the predefined identity ground truth.
