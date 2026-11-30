@@ -133,7 +133,7 @@ foreach ($n in 200,400,600,800,1000) {
     python .\make_cql_benchmark.py --dataset $n
 }
 ```
-Upon successful execution, ten CQL scripts will be automatically generated for Examples 1 and 2 (five for each) in a `Generated CQL` folder. The generated scripts are organised into the `CQL f1-score` and `CQL time folders`, with separate scripts for Example 1 and Example 2 at each scale. The original CQL templates and synthetic datasets are used as inputs to ensure consistency across the generated experiments.
+Upon successful execution, ten CQL scripts will be automatically generated for Examples 1 and 2 (five for each) in a `Generated CQL` folder. The generated scripts are organised into the `CQL f1-score` and `CQL time` folders, with separate scripts for Example 1 and Example 2 at each scale. The original CQL templates and synthetic datasets are used as inputs to ensure consistency across the generated experiments.
 
 **Step 3**: Launch CQL IDE and then open `example1_200.cql` and `example2_200.cql` from `E:\Data and scripts\Comparison\The proposed method\CQL f1-score`. To export the execution results of each script, add `export_csv_instance` commands at its end.
 
